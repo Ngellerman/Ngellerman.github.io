@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Robot Lego Assembler — Nicholas Gellerman</title>
+<meta name="description" content="A ROS2 pipeline that lets a UR7e arm autonomously assemble user-designed Duplo builds — point-cloud perception, LAB color classification, and MoveIt inverse kinematics." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Robot Lego Assembler — Nicholas Gellerman" />
+<meta property="og:description" content="A ROS2 pipeline that lets a UR7e arm autonomously assemble user-designed Duplo builds." />
+<meta property="og:url" content="https://ngellerman.github.io/lego-robot.html" />
+<meta property="og:image" content="https://ngellerman.github.io/assets/lego/build-plate.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/site.css" />
+<link rel="stylesheet" href="css/post.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html#top" class="brand"><span class="dot"></span>Nicholas Gellerman</a>
+      <nav class="nav-links">
+        <a href="index.html#projects">Portfolio</a>
+        <a href="index.html#contact">About &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="wrap">
+      <!-- ============ HEADER ============ -->
+      <header class="post-head reading">
+        <a href="index.html#projects" class="back"><span class="arrow">←</span> Back to Portfolio</a>
+        <div class="eyebrow"><span class="rule"></span> Software · Robotics · EECS 106A</div>
+        <h1>Robot Lego Assembler</h1>
+        <p class="sub">Design a Duplo build in the browser, press send, and a UR7e arm finds the bricks scattered on the table and assembles it — brick by brick.</p>
+        <div class="meta">
+          <span><b>Role</b> &nbsp;Systems Integration · Inverse Kinematics · Tuning</span>
+          <span><b>Stack</b> &nbsp;ROS2 · MoveIt · Intel RealSense · UR7e</span>
+          <span><b>Course</b> &nbsp;UC Berkeley EECS 106A · Spring 2026</span>
+        </div>
+      </header>
+
+      <!-- ============ DEMO VIDEO ============ -->
+      <section class="video-block reading">
+        <div class="video-frame">
+          <video src="assets/video/lego-robot.mp4" poster="assets/video/lego-robot.jpg" controls muted playsinline preload="metadata" aria-label="UR7e robot arm assembling Duplo Lego bricks"></video>
+        </div>
+        <p class="caption"><b>Demo —</b> the UR7e picking bricks from the table and placing them on the build plate.</p>
+      </section>
+
+      <!-- ============ INTERACTIVE BUILDER ============
+           lego-builder.html is the team's web builder with the "Send to Robot" button removed. -->
+      <section class="embed-block">
+        <div class="kicker"><span class="rule"></span> Try It</div>
+        <h2>Design a build</h2>
+        <p class="embed-intro">This is the builder we used to send designs to the robot. Drag a brick from the inventory onto the plate, then keep stacking. <b>Export Build Plan</b> downloads the same JSON sequence the robot's planner read: each brick's type, color, grid position, and rotation, ordered bottom-up.</p>
+        <iframe class="embed-frame" src="lego-builder.html" title="Interactive Duplo builder" loading="lazy"></iframe>
+        <div class="embed-fallback">
+          <span><b>The builder needs a mouse and a wider screen.</b></span>
+          <span>Open this page on a desktop to try it.</span>
+        </div>
+        <div class="embed-actions">
+          <a href="lego-builder.html" target="_blank" rel="noopener" class="link-cta">Open Full Screen <span class="arrow">↗</span></a>
+          <span class="embed-note">Right-drag to orbit · scroll to zoom · R to rotate · Delete to remove</span>
+        </div>
+      </section>
+
+      <!-- ============ OVERVIEW ============ -->
+      <section class="section reading">
+        <div class="kicker"><span class="rule"></span> Overview</div>
+        <h2>Full Stack Robotics</h2>
+        <p>This was a four-person final project for EECS 106A, Berkeley's introductory robotics course. The system has three parts: an interactive website for designing a build and sending it to the robot, a computer-vision pipeline that finds each brick's pose, color, and size with a RealSense depth camera, and a planning and inverse-kinematics node that turns the design into arm trajectories.</p>
+        <p>We used Duplo rather than standard Lego because the bricks are close in size to what the UR7e's gripper can handle. Even so, ten-plus similar colors, tight press-fit tolerances, and a custom stud-gripping gripper made it a challenging problem.</p>
+        <ul class="specs">
+          <li><span class="label">Brick detection rate</span><span class="value">~100%</span></li>
+          <li><span class="label">Placement success rate</span><span class="value">~85%</span></li>
+          <li><span class="label">Invalid build plans produced by the slicer</span><span class="value">0</span></li>
+          <li><span class="label">Brick centroid error after tuning</span><span class="value">~1 mm</span></li>
+        </ul>
+      </section>
+
+      <!-- ============ MY ROLE ============ -->
+      <section class="section reading">
+        <div class="kicker"><span class="rule"></span> My Role</div>
+        <h2>Making the pieces work together</h2>
+        <p>I owned integration of all the subsystems, the inverse kinematics and arm motion, and tuning of both the movement and the computer-vision pipeline.</p>
+      </section>
+
+      <!-- ============ TEAM ============ -->
+      <section class="section reading">
+        <div class="kicker"><span class="rule"></span> Team</div>
+        <h2>Built with</h2>
+        <p>Scott Schuster, Braden Wang, and Joe Mattson — EECS 106A Team 6. The full team write-up has more detail on every subsystem, including the web builder.</p>
+        <div class="poster-actions">
+          <a href="https://joemattson.github.io/Robotic-Duplo-Assembler/" target="_blank" rel="noopener" class="link-cta">Full Project Website <span class="arrow">↗</span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site wrap">
+    <div class="copy">© 2026 Nicholas Gellerman</div>
+    <div class="made">Made with <b>♥</b> by <b>Nicholas</b></div>
+  </footer>
+
+</body>
+</html>

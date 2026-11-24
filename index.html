@@ -4,97 +4,29 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Nicholas Gellerman — Portfolio</title>
+<meta name="description" content="Engineering portfolio of Nicholas Gellerman — hardware and software projects spanning particle detector tooling, NASA spacewalk hardware, and autonomous robotics." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Nicholas Gellerman — Portfolio" />
+<meta property="og:description" content="Hardware and software projects spanning particle detector tooling, NASA spacewalk hardware, and autonomous robotics." />
+<meta property="og:url" content="https://ngellerman.github.io/" />
+<meta property="og:image" content="https://ngellerman.github.io/assets/sensor-array.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/site.css" />
 <style>
-  /* ============================================================
-     PERSONALIZE HERE — swap names, links, and the tokens below.
-     ============================================================ */
-  :root {
-    --bg: #ffffff;
-    --fg: #0a0a0a;
-    --muted: #6b6b6b;
-    --line: #e4e4e4;
-    --line-strong: #0a0a0a;
-    --display: "Space Grotesk", "Helvetica Neue", Helvetica, sans-serif;
-    --mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
-    --maxw: 1180px;
-    --gutter: clamp(20px, 5vw, 64px);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--display);
-    font-size: 17px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
-  }
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-  ::selection { background: #0a0a0a; color: #fff; }
-
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gutter); }
-
-  /* ---------- NAV ---------- */
-  header.nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(255,255,255,0.82);
-    backdrop-filter: saturate(160%) blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 68px;
-  }
-  .brand {
-    font-weight: 700; font-size: 18px; letter-spacing: -0.01em;
-    display: inline-flex; align-items: center; gap: 10px;
-  }
-  .brand .dot { width: 10px; height: 10px; background: var(--fg); border-radius: 50%; }
-  .nav-links { display: flex; gap: clamp(16px, 3vw, 40px); align-items: center; }
-  .nav-links a {
-    font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em;
-    color: var(--muted); padding: 6px 0; position: relative;
-  }
-  .nav-links a::after {
-    content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1.5px;
-    background: var(--fg); transition: right .25s ease;
-  }
-  .nav-links a:hover { color: var(--fg); }
-  .nav-links a:hover::after { right: 0; }
-
   /* ---------- HERO ---------- */
   .hero { padding-top: clamp(48px, 10vw, 110px); padding-bottom: clamp(28px, 5vw, 56px); text-align: center; }
   .hero h1 {
     margin: 0; font-weight: 700; letter-spacing: -0.04em; line-height: 0.92;
-    font-size: clamp(44px, 12vw, 150px); text-transform: uppercase;
+    font-size: clamp(40px, 8vw, 95px); text-transform: uppercase;
     text-wrap: balance;
   }
-  .hero-sub {
-    margin-top: clamp(20px, 3vw, 36px);
-    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center;
-  }
-  .cat {
-    font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em;
-    text-transform: uppercase; padding: 9px 18px;
-    border: 1.5px solid var(--fg); border-radius: 100px;
-    transition: background .2s ease, color .2s ease;
-  }
-  .cat:hover { background: var(--fg); color: var(--bg); }
-  .hero-tag { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-
-  /* art strip */
-  .art-strip {
-    margin-top: clamp(28px, 5vw, 56px);
-    height: clamp(90px, 13vw, 168px);
-    border: 1px solid var(--line-strong);
+  .hero-tag {
+    display: block; margin-top: clamp(20px, 3vw, 36px);
+    font-family: var(--mono); font-size: clamp(14px, 1.8vw, 20px); color: var(--muted);
   }
 
   /* ---------- COLUMNS ---------- */
@@ -134,16 +66,9 @@
     margin: 0; color: var(--muted);
     font-size: clamp(15px, 1.6vw, 16px); line-height: 1.6; text-wrap: pretty;
   }
-  .pj-cta {
-    display: inline-flex; align-items: center; gap: 9px; margin-top: 24px;
-    font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em;
-    text-transform: uppercase; padding-bottom: 4px;
-    border-bottom: 1.5px solid var(--fg);
-  }
-  .pj-cta .arrow { transition: transform .2s ease; }
-  .pj-cta:hover .arrow { transform: translate(3px, -3px); }
+  .project .link-cta { margin-top: 24px; }
 
-  /* image placeholder */
+  /* media box (image / video / placeholder) */
   .ph {
     position: relative; width: 100%; aspect-ratio: 4 / 3;
     border: 1px solid var(--line-strong);
@@ -157,75 +82,44 @@
     color: var(--muted); background: var(--bg);
     padding: 6px 12px; border: 1px solid var(--line-strong);
   }
-  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .ph video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ph.portrait { aspect-ratio: 4 / 5; }
+  .ph img, .ph video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-  /* ---------- REVIEWS ---------- */
-  .reviews { padding: clamp(72px, 10vw, 140px) 0 clamp(48px, 7vw, 90px); }
-  .reviews-head { text-align: center; margin-bottom: clamp(36px, 5vw, 64px); }
-  .reviews-head h2 {
-    margin: 0; font-weight: 700; letter-spacing: -0.03em;
-    font-size: clamp(40px, 7vw, 84px); text-transform: uppercase;
+  /* ---------- ABOUT & CONTACT ---------- */
+  .about { padding-top: clamp(72px, 10vw, 130px); padding-bottom: clamp(56px, 8vw, 100px); scroll-margin-top: 68px; }
+  .about-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: clamp(28px, 5vw, 64px); align-items: start;
   }
-  .reviews-head p { margin: 14px 0 0; font-family: var(--mono); font-size: 14px; color: var(--muted); }
-
-  .carousel { position: relative; max-width: 820px; margin: 0 auto; }
-  .track { overflow: hidden; }
-  .slides { display: flex; transition: transform .5s cubic-bezier(.6,.05,.1,1); }
-  .slide { min-width: 100%; padding: 0 clamp(8px, 4vw, 40px); }
-  .quote {
-    font-size: clamp(19px, 2.4vw, 27px); line-height: 1.5; font-weight: 500;
-    letter-spacing: -0.01em; text-wrap: pretty; text-align: center;
+  .about-body h3 {
+    margin: 0 0 18px; font-weight: 700; letter-spacing: -0.025em;
+    line-height: 1.1; font-size: clamp(24px, 2.8vw, 34px); text-wrap: balance;
   }
-  .quote::before { content: "“"; }
-  .quote::after { content: "”"; }
-  .attrib {
-    margin-top: 24px; text-align: center;
-    font-family: var(--mono); font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
+  .about-body p {
+    margin: 0 0 18px; font-size: 17px; line-height: 1.7; color: #2a2a2a; text-wrap: pretty;
   }
-  .carousel-ctrl {
-    display: flex; align-items: center; justify-content: center; gap: 22px;
-    margin-top: clamp(36px, 5vw, 56px);
-  }
-  .cbtn {
-    width: 46px; height: 46px; border: 1.5px solid var(--fg); background: var(--bg);
-    border-radius: 50%; cursor: pointer; display: grid; place-items: center;
-    font-family: var(--mono); font-size: 16px; transition: background .2s, color .2s;
-  }
-  .cbtn:hover { background: var(--fg); color: var(--bg); }
-  .dots { display: flex; gap: 10px; }
-  .dot {
-    width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--fg);
-    background: transparent; padding: 0; cursor: pointer; transition: background .2s;
-  }
-  .dot[aria-current="true"] { background: var(--fg); }
-
-  /* ---------- FOOTER ---------- */
-  footer.site {
+  .contact-list {
+    list-style: none; margin: clamp(28px, 4vw, 40px) 0 0; padding: 0;
     border-top: 1px solid var(--line-strong);
-    padding: clamp(36px, 5vw, 56px) 0 clamp(48px, 6vw, 72px);
-    display: flex; flex-wrap: wrap; gap: 16px 32px;
-    align-items: center; justify-content: space-between;
   }
-  footer.site .copy { font-weight: 700; letter-spacing: -0.01em; }
-  footer.site .made { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-  footer.site .made b { color: var(--fg); font-weight: 700; }
+  .contact-list li {
+    display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: baseline;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+  }
+  .contact-list .label {
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .contact-list a { font-size: 17px; overflow-wrap: anywhere; }
+  .contact-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 760px) {
-    .columns { grid-template-columns: 1fr; }
-    .nav-links a:not(.brand) { font-size: 12px; }
-    .hero-tag { display: none; }
+    .columns, .about-grid { grid-template-columns: 1fr; }
+    .about-photo { max-width: 320px; }
   }
-  @media (max-width: 560px) {
-    header.nav { height: auto; }
-    .nav-inner {
-      height: auto; flex-direction: column; align-items: flex-start;
-      gap: 10px; padding-block: 14px;
-    }
-    .brand { font-size: 16px; white-space: nowrap; }
-    .nav-links { gap: 18px; width: 100%; }
-    .nav-links a { font-size: 12px; }
+  @media (max-width: 480px) {
+    .contact-list li { grid-template-columns: 1fr; gap: 4px; }
   }
 </style>
 </head>
@@ -236,9 +130,8 @@
     <div class="wrap nav-inner">
       <a href="#top" class="brand"><span class="dot"></span>Nicholas Gellerman</a>
       <nav class="nav-links">
-        <a href="#top">Portfolio</a>
-        <a href="#blog">Blog</a>
-        <a href="#contact">Contact &amp; About</a>
+        <a href="#projects">Portfolio</a>
+        <a href="#contact">About &amp; Contact</a>
       </nav>
     </div>
   </header>
@@ -246,97 +139,142 @@
   <main id="top">
     <!-- ============ HERO ============ -->
     <section class="wrap hero">
-      <h1 style="font-size: 95px">NICHOLAS GELLERMAN</h1>
-      <div class="hero-sub">
-        <span class="hero-tag" style="font-size: 20px">// builder · designer · maker</span>
-      </div>
+      <h1>Nicholas Gellerman</h1>
+      <span class="hero-tag">// builder · designer · maker</span>
     </section>
 
     <!-- ============ PROJECTS — TWO COLUMNS ============ -->
-    <div class="wrap">
+    <div class="wrap" id="projects">
       <div class="columns">
-        <!-- SOFTWARE COLUMN -->
-        <div class="col">
-          <div class="section-label" id="software">
-            <h2>HARDWARE</h2>
-            <div class="rule"></div>
-            <span class="count">02</span>
-          </div>
-
-      <article class="project">
-        <div class="pj-media"><div class="ph"><img src="assets/sensor-array.jpg" style="object-position: center 75%;" alt="Silicon sensor PCB arrays mounted on an optical table with test boards and cabling" /></div></div>
-        <div class="pj-body">
-          <span class="pj-num">01</span>
-          <h3>Particle Accelerator Sensor Array</h3>
-          <p>Designed a vacuum-based alignment jig for the Silicon Vertex Detector on the Electron Ion Collider, hitting 0.14mm precision across ~2,300 sensor mountings. Delivered 20 silicon PCB arrays validated at CERN and now in active use at LBNL.</p>
-          <a href="sensor-array.html" class="pj-cta">READ BLOG POST
-↗</a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="pj-media"><div class="ph"><video data-src="assets/microg.mp4" loop muted playsinline preload="none" aria-label="NASA Micro-g NExT passive capture tool dock demonstration"></video></div></div>
-        <div class="pj-body">
-          <span class="pj-num">03</span>
-          <h3>NASA MicroG Next - Passive Capture Tool Dock</h3>
-          <p>A passive capture tool dock for spacewalk operations in low Earth orbit, selected for NASA's Micro-g NExT program. The dual-actuation, single-fault-tolerant locking mechanism is machined from 6061-T6 aluminum and clears all 16 NASA compliance requirements — holding a 15 lb retention load at a 2.0+ safety factor while weighing just 0.69 lb inside a 2.5 × 3.97 × 2.99 in envelope.</p>
-          <a href="#" class="pj-cta">BLOG POST COMING SOON
-↗</a>
-        </div>
-      </article>
-        </div>
-
         <!-- HARDWARE COLUMN -->
         <div class="col">
           <div class="section-label" id="hardware">
-            <h2>SOFTWARE</h2>
+            <h2>Hardware</h2>
             <div class="rule"></div>
             <span class="count">02</span>
           </div>
 
-      <article class="project">
-        <div class="pj-media"><div class="ph"><video data-src="assets/lego-robot.mp4" loop muted playsinline preload="none" aria-label="UR7e robot arm assembling Duplo Lego bricks"></video></div></div>
-        <div class="pj-body">
-          <span class="pj-num">02</span>
-          <h3>Robot Lego Assembler</h3>
-          <p>A full-stack robotic pipeline, built in ROS2, that autonomously assembles arbitrary Duplo Lego builds with a UR7e arm. A 3D point-cloud vision system pairs DBSCAN clustering with LAB color classification to read brick poses and colors at a near-100% detection rate, while an inverse-kinematics motion planner lands placements at 85% success under tight press-fit tolerances.</p>
-          <a href="https://joemattson.github.io/Robotic-Duplo-Assembler/" target="_blank" rel="noopener" class="pj-cta">READ PROJECT WEBSITE
-↗</a>
-        </div>
-      </article>
+          <article class="project">
+            <div class="pj-media"><div class="ph"><img src="assets/sensor-array.jpg" style="object-position: center 75%;" alt="Silicon sensor PCB arrays mounted on an optical table with test boards and cabling" /></div></div>
+            <div class="pj-body">
+              <span class="pj-num">01</span>
+              <h3>Particle Accelerator Sensor Array</h3>
+              <p>Designed a vacuum-based alignment jig for the Silicon Vertex Detector on the Electron Ion Collider, hitting 0.14mm precision across ~2,300 sensor mountings. Delivered 20 silicon PCB arrays validated at CERN and now in active use at LBNL.</p>
+              <a href="sensor-array.html" class="link-cta">Read Project <span class="arrow">↗</span></a>
+            </div>
+          </article>
 
-      <article class="project">
-        <div class="pj-media"><div class="ph"><video data-src="assets/snoscout.mp4" loop muted playsinline preload="none" aria-label="SnoScout avalanche rescue rover in operation"></video></div></div>
-        <div class="pj-body">
-          <span class="pj-num">04</span>
-          <h3>SnoScout - Advanced Avalanche Rescue</h3>
-          <p>A ground-based search-and-rescue rover that autonomously homes in on buried avalanche beacons. A software-defined radio feeds a custom GNU Radio pipeline that extracts the 457kHz beacon signal in real time, and a GPS-encoder sensor fusion system uses DBSCAN clustering over SNR-weighted geospatial data to pinpoint where the victim lies.</p>
-          <a href="snoscout.html" class="pj-cta">Read Project <span class="arrow">↗</span></a>
+          <article class="project">
+            <div class="pj-media"><div class="ph"><video data-src="assets/video/microg.mp4" poster="assets/video/microg.jpg" loop muted playsinline preload="none" aria-label="NASA Micro-g NExT passive capture tool dock demonstration"></video></div></div>
+            <div class="pj-body">
+              <span class="pj-num">02</span>
+              <h3>NASA Micro-g NExT — Passive Capture Tool Dock</h3>
+              <p>A passive capture tool dock for spacewalk operations in low Earth orbit, selected for NASA's Micro-g NExT program. The dual-actuation, single-fault-tolerant locking mechanism is machined from 6061-T6 aluminum and clears all 16 NASA compliance requirements — holding a 15 lb retention load at a 2.0+ safety factor while weighing just 0.69 lb inside a 2.5 × 3.97 × 2.99 in envelope.</p>
+              <a href="nasa-microg.html" class="link-cta">Read Project <span class="arrow">↗</span></a>
+            </div>
+          </article>
         </div>
-      </article>
+
+        <!-- SOFTWARE COLUMN -->
+        <div class="col">
+          <div class="section-label" id="software">
+            <h2>Software</h2>
+            <div class="rule"></div>
+            <span class="count">03</span>
+          </div>
+
+          <article class="project">
+            <div class="pj-media"><div class="ph"><video data-src="assets/video/lego-robot.mp4" poster="assets/video/lego-robot.jpg" loop muted playsinline preload="none" aria-label="UR7e robot arm assembling Duplo Lego bricks"></video></div></div>
+            <div class="pj-body">
+              <span class="pj-num">03</span>
+              <h3>Robot Lego Assembler</h3>
+              <p>A full-stack robotic pipeline, built in ROS2, that autonomously assembles arbitrary Duplo Lego builds with a UR7e arm. A 3D point-cloud vision system pairs DBSCAN clustering with LAB color classification to read brick poses and colors at a near-100% detection rate, while an inverse-kinematics motion planner lands placements at 85% success under tight press-fit tolerances.</p>
+              <a href="lego-robot.html" class="link-cta">Read Project <span class="arrow">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="pj-media"><div class="ph"><video data-src="assets/video/snoscout.mp4" poster="assets/video/snoscout.jpg" loop muted playsinline preload="none" aria-label="SnoScout avalanche rescue rover in operation"></video></div></div>
+            <div class="pj-body">
+              <span class="pj-num">04</span>
+              <h3>SnoScout — Advanced Avalanche Rescue</h3>
+              <p>A ground-based search-and-rescue rover that autonomously homes in on buried avalanche beacons. A software-defined radio feeds a custom GNU Radio pipeline that extracts the 457kHz beacon signal in real time, and a GPS-encoder sensor fusion system uses DBSCAN clustering over SNR-weighted geospatial data to pinpoint where the victim lies.</p>
+              <a href="snoscout.html" class="link-cta">Read Project <span class="arrow">↗</span></a>
+            </div>
+          </article>
+
+          <!-- TODO: swap the placeholder box below for a real image or video, e.g.
+               <img src="assets/orchestration.jpg" alt="..." />  or
+               <video data-src="assets/orchestration.mp4" loop muted playsinline preload="none" aria-label="..."></video> -->
+          <article class="project">
+            <div class="pj-media"><div class="ph"><span>Image / video coming soon</span></div></div>
+            <div class="pj-body">
+              <span class="pj-num">05</span>
+              <h3>Robotics Orchestration</h3>
+              <p><span class="todo">[Fill in: 2–3 sentences on what the system does, the stack you built it with, and the headline result — same style as the cards above.]</span></p>
+              <a href="robotics-orchestration.html" class="link-cta">Read Project <span class="arrow">↗</span></a>
+            </div>
+          </article>
         </div>
       </div>
     </div>
+
+    <!-- ============ ABOUT & CONTACT ============
+         Fill in the yellow-highlighted placeholders, then delete class="todo"
+         from each one so the highlight goes away. -->
+    <section class="wrap about" id="contact">
+      <div class="section-label">
+        <h2>About &amp; Contact</h2>
+        <div class="rule"></div>
+      </div>
+
+      <div class="about-grid">
+        <!-- PHOTO: add your headshot to assets/ and replace the <span> below with:
+             <img src="assets/headshot.jpg" alt="Portrait of Nicholas Gellerman" /> -->
+        <div class="about-photo">
+          <div class="ph portrait"><span>Your photo here</span></div>
+        </div>
+
+        <div class="about-body">
+          <h3>I am an engineering student who loves building things</span></h3>
+          <p>Berkeley Mechanical Engineering 2027. I am excited by complicated and impactful work, right now I am exploring human-robot interaction, space, and medical devices</span></p>
+          <p>Looking for internships or full-time roles in robotics, starting May 2027.</span></p>
+
+          <ul class="contact-list">
+            <!-- Replace each href and link text with your real details. -->
+            <li><span class="label">Email</span><a href="mailto:nicholasgellerman@berkeley.edu">nicholasgellerman@berkeley.edu</span></a></li>
+            <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/nicholas-gellerman/" target="_blank" rel="noopener">https://www.linkedin.com/in/nicholas-gellerman/</span></a></li>
+            <li><span class="label">GitHub</span><a href="https://github.com/Ngellerman" target="_blank" rel="noopener">github.com/Ngellerman</a></li>
+            <!-- Add your resume as assets/resume.pdf -->
+            <li><span class="label">Resume</span><a href="assets/resume.pdf" target="_blank" rel="noopener"><span class="todo">Download PDF ↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="site wrap" id="contact">
-    <div class="copy">
-</div>
+  <footer class="site wrap">
+    <div class="copy">© 2026 Nicholas Gellerman</div>
     <div class="made">Made with <b>♥</b> by <b>Nicholas</b></div>
   </footer>
 
   <script>
     // Lazy-load cover videos: only fetch + play when scrolled into view,
-    // pause + release when out of view. Keeps initial page load light.
+    // pause when out of view. Keeps initial page load light.
+    // Visitors who prefer reduced motion get a paused video with controls instead.
     (function () {
       const vids = document.querySelectorAll('video[data-src]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
           const v = e.target;
           if (e.isIntersecting) {
-            if (!v.src) v.src = v.dataset.src;
-            v.play().catch(() => {});
+            if (!v.src) {
+              v.src = v.dataset.src;
+              if (reduce) { v.controls = true; v.preload = 'metadata'; }
+            }
+            if (!reduce) v.play().catch(() => {});
           } else {
             v.pause();
           }

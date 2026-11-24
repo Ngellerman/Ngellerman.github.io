@@ -1,0 +1,231 @@
+/* ============================================================
+   PROJECT PAGE STYLES — used by every project write-up page.
+   ============================================================ */
+
+/* ---------- ARTICLE HEADER ---------- */
+.post-head { padding-top: clamp(40px, 7vw, 84px); padding-bottom: clamp(24px, 3vw, 36px); }
+.back {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+.back .arrow { transition: transform .2s ease; }
+.back:hover { color: var(--fg); }
+.back:hover .arrow { transform: translateX(-3px); }
+
+.eyebrow {
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; gap: 14px; align-items: center; margin-bottom: 18px;
+}
+.eyebrow .rule { width: 40px; height: 1px; background: var(--line-strong); }
+
+.post-head h1 {
+  margin: 0; font-weight: 700; letter-spacing: -0.035em; line-height: 0.95;
+  font-size: clamp(34px, 6vw, 76px); text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.post-head h1.short { font-size: clamp(40px, 7vw, 84px); } /* for one-word titles */
+.post-head .sub {
+  margin: clamp(18px, 2.5vw, 26px) 0 0; color: var(--muted);
+  font-size: clamp(17px, 2vw, 21px); line-height: 1.55; max-width: 62ch; text-wrap: pretty;
+}
+.meta {
+  display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center;
+  margin-top: clamp(22px, 3vw, 32px);
+  padding-top: clamp(22px, 3vw, 28px); border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 13px; color: var(--muted);
+}
+.meta b { color: var(--fg); font-weight: 700; }
+
+/* ---------- SECTIONS ---------- */
+.section { margin-top: clamp(48px, 7vw, 88px); }
+.section h2 {
+  margin: 0 0 18px; font-weight: 700; letter-spacing: -0.02em;
+  font-size: clamp(24px, 3.4vw, 34px);
+}
+.kicker {
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; gap: 14px; align-items: center; margin-bottom: 16px;
+}
+.kicker .rule { width: 40px; height: 1px; background: var(--line-strong); }
+.section p {
+  margin: 0 0 20px; font-size: 17px; line-height: 1.7; color: #2a2a2a; text-wrap: pretty;
+}
+.section p:last-child { margin-bottom: 0; }
+
+/* ---------- FIGURE ---------- */
+figure { margin: clamp(28px, 4vw, 40px) 0 0; }
+.frame {
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(#fbfbfb, #f4f4f5);
+  padding: clamp(10px, 2vw, 22px);
+  display: grid; place-items: center;
+}
+.frame img { width: 100%; height: auto; }
+figcaption {
+  margin-top: 14px;
+  font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--muted);
+  text-wrap: pretty;
+}
+figcaption b { color: var(--fg); font-weight: 700; }
+
+/* Striped box standing in for an image you haven't added yet */
+.placeholder {
+  width: 100%; aspect-ratio: 16 / 9;
+  border: 1px solid var(--line-strong);
+  background-image: repeating-linear-gradient(
+    -45deg, #fff 0, #fff 11px, #f3f3f3 11px, #f3f3f3 12px);
+  display: grid; place-items: center; text-align: center; padding: 16px;
+}
+.placeholder span {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted);
+  background: var(--bg); padding: 6px 12px; border: 1px solid var(--line-strong);
+}
+
+/* ---------- SPEC LIST ---------- */
+.specs {
+  list-style: none; margin: clamp(24px, 3vw, 32px) 0 0; padding: 0;
+  border-top: 1px solid var(--line);
+}
+.specs li {
+  display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: baseline;
+  padding: 16px 0; border-bottom: 1px solid var(--line);
+}
+.specs .label { font-size: 16px; line-height: 1.5; color: #2a2a2a; text-wrap: pretty; }
+.specs .value {
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em;
+  color: var(--fg); text-align: right; white-space: nowrap;
+}
+.specs .value.tbd { color: var(--muted); }
+
+/* ---------- STEP SEQUENCE ---------- */
+.steps { margin-top: clamp(28px, 4vw, 40px); display: grid; gap: clamp(28px, 4vw, 44px); }
+.step { display: grid; grid-template-columns: auto 1fr; gap: 20px 24px; align-items: start; }
+.step-num {
+  width: 44px; height: 44px; flex: none;
+  border: 1.5px solid var(--fg); border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--mono); font-weight: 700; font-size: 15px;
+}
+.step-body { min-width: 0; }
+.step-body p {
+  margin: 9px 0 0; font-size: 17px; line-height: 1.7; color: #2a2a2a; text-wrap: pretty;
+}
+.step-body .step-fig { margin-top: 18px; }
+.step-eyebrow {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* ---------- CHAPTER DIVIDER ---------- */
+.chapter { margin-top: clamp(72px, 11vw, 140px); }
+.chapter-top { border-top: 2px solid var(--line-strong); padding-top: clamp(20px, 3vw, 28px); }
+.chapter-eyebrow {
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+}
+.chapter h2 {
+  margin: 0; font-weight: 700; letter-spacing: -0.03em; line-height: 1.0;
+  font-size: clamp(28px, 4.4vw, 52px); text-transform: uppercase;
+}
+.chapter .lead {
+  margin: clamp(18px, 2.5vw, 24px) 0 0; font-size: clamp(16px, 1.9vw, 19px);
+  line-height: 1.65; color: #2a2a2a; max-width: 62ch; text-wrap: pretty;
+}
+
+/* ---------- VIDEO ---------- */
+.video-block { margin-top: clamp(36px, 5vw, 56px); }
+.video-frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  border: 1px solid var(--line-strong); overflow: hidden; background: #000;
+}
+.video-frame iframe, .video-frame video {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+.video-frame video { object-fit: contain; }
+/* YouTube facade: thumbnail + play button, swaps to real player on click */
+.video-frame.yt { cursor: pointer; }
+.video-frame .yt-thumb {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.video-frame .yt-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 84px; height: 84px; border-radius: 50%;
+  background: rgba(10,10,10,0.82); border: 1.5px solid #fff;
+  display: grid; place-items: center; transition: background .2s ease, transform .2s ease;
+}
+.video-frame .yt-play::after {
+  content: ""; width: 0; height: 0; margin-left: 6px;
+  border-left: 22px solid #fff;
+  border-top: 14px solid transparent; border-bottom: 14px solid transparent;
+}
+.video-frame:hover .yt-play { background: #0a0a0a; transform: translate(-50%, -50%) scale(1.06); }
+.cap-link { color: var(--fg); border-bottom: 1.5px solid var(--fg); padding-bottom: 1px; white-space: nowrap; }
+.caption {
+  margin-top: 16px;
+  font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--muted);
+  text-align: center; text-wrap: pretty;
+}
+.caption b { color: var(--fg); font-weight: 700; }
+
+/* ---------- INTERACTIVE EMBED (e.g. the Duplo builder) ----------
+   Wider than the reading column so the app has room to breathe. */
+.embed-block { max-width: 1000px; margin: clamp(48px, 7vw, 88px) auto 0; }
+.embed-block .kicker, .embed-block h2, .embed-block .embed-intro { max-width: var(--reading); margin-inline: auto; }
+.embed-block h2 {
+  margin: 0 auto 18px; font-weight: 700; letter-spacing: -0.02em;
+  font-size: clamp(24px, 3.4vw, 34px);
+}
+.embed-intro { margin: 0; font-size: 17px; line-height: 1.7; color: #2a2a2a; text-wrap: pretty; }
+.embed-frame {
+  display: block; width: 100%; height: clamp(520px, 75vh, 680px);
+  margin-top: clamp(22px, 3vw, 30px);
+  border: 1px solid var(--line-strong); background: #0d1117;
+}
+.embed-actions { margin-top: 16px; display: flex; gap: 18px 28px; flex-wrap: wrap; align-items: baseline; justify-content: center; }
+.embed-note { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+/* The builder needs a mouse and a wide screen: on phones/tablets, show a notice instead. */
+.embed-fallback { display: none; }
+@media (max-width: 760px), (hover: none) {
+  .embed-frame { display: none; }
+  .embed-fallback {
+    display: grid; place-items: center; text-align: center; gap: 10px;
+    margin-top: clamp(22px, 3vw, 30px); padding: 36px 20px;
+    border: 1px solid var(--line-strong);
+    background-image: repeating-linear-gradient(
+      -45deg, #fff 0, #fff 11px, #f3f3f3 11px, #f3f3f3 12px);
+    font-family: var(--mono); font-size: 13px; color: var(--muted);
+  }
+  .embed-fallback b { color: var(--fg); }
+}
+
+/* ---------- POSTER (embedded PDF) ---------- */
+.poster-block { margin-top: clamp(56px, 8vw, 96px); }
+.poster-label {
+  display: flex; align-items: baseline; gap: 16px; margin-bottom: clamp(18px, 2.5vw, 26px);
+}
+.poster-label h2 {
+  margin: 0; font-family: var(--mono); font-weight: 700;
+  font-size: clamp(13px, 1.6vw, 15px); letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap;
+}
+.poster-label .rule { flex: 1; height: 1px; background: var(--line-strong); }
+.poster-frame {
+  width: 100%; height: clamp(520px, 88vh, 1100px);
+  border: 1px solid var(--line-strong); overflow: hidden; background: #f6f6f6;
+}
+.poster-frame iframe { width: 100%; height: 100%; border: 0; }
+.poster-actions { margin-top: 16px; display: flex; gap: 18px; flex-wrap: wrap; }
+
+/* ---------- FOOTER SPACING ---------- */
+footer.site { margin-top: clamp(64px, 9vw, 120px); }
+
+@media (max-width: 600px) {
+  .meta { gap: 8px 16px; }
+  .step { grid-template-columns: 1fr; gap: 14px; }
+  .step-num { width: 38px; height: 38px; font-size: 14px; }
+  .specs li { grid-template-columns: 1fr; gap: 4px; }
+  .specs .value { text-align: left; white-space: normal; }
+}
