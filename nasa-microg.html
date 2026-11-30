@@ -10,8 +10,7 @@
 <meta property="og:description" content="A passive capture tool dock for spacewalk operations, selected for NASA's Micro-g NExT program." />
 <meta property="og:url" content="https://ngellerman.github.io/nasa-microg.html" />
 <meta name="twitter:card" content="summary_large_image" />
-<!-- TODO: once you add a hero photo (e.g. assets/nasa/dock.jpg), add:
-     <meta property="og:image" content="https://ngellerman.github.io/assets/nasa/dock.jpg" /> -->
+<meta property="og:image" content="https://ngellerman.github.io/assets/nasa/tool-dock-poster.jpg" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,8 +31,6 @@
     </div>
   </header>
 
-  <!-- Yellow-highlighted text (class="todo") is placeholder copy for you to replace.
-       Delete class="todo" once each piece is written. -->
   <main>
     <article class="wrap">
       <!-- ============ HEADER ============ -->
@@ -43,9 +40,9 @@
         <h1>NASA Micro-g NExT Tool Dock</h1>
         <p class="sub">A passive capture tool dock for spacewalk operations in low Earth orbit, selected for NASA's Micro-g NExT program — a single-fault-tolerant locking mechanism that holds a 15 lb load while weighing just 0.69 lb.</p>
         <div class="meta">
-          <span><b>Role</b> &nbsp;Mechanical Design Lead</span></span>
+          <span><b>Role</b> &nbsp;Mechanical Design Lead</span>
           <span><b>Program</b> &nbsp;NASA Micro-g NExT</span>
-          <span><b>Year</b> &nbsp;2026</span></span>
+          <span><b>Year</b> &nbsp;2026</span>
         </div>
       </header>
 
@@ -54,61 +51,119 @@
         <div class="video-frame">
           <video src="assets/video/microg.mp4" poster="assets/video/microg.jpg" controls muted playsinline preload="metadata" aria-label="Passive capture tool dock demonstration"></video>
         </div>
-        <p class="caption"><b>Demo —</b> A diver testing the device in the Neutral Buoyancy Laboratory pool</span></p>
+        <p class="caption"><b>Demo —</b> a diver testing the dock in the Neutral Buoyancy Laboratory pool.</p>
       </section>
 
       <!-- ============ OVERVIEW ============ -->
       <section class="section reading">
         <div class="kicker"><span class="rule"></span> Overview</div>
         <h2>A tool dock for spacewalks</h2>
-        <p>During a spacewalk, every tool an astronaut carries has to be stowed securely and retrieved with a pressurized glove. This project is a passive capture dock for that job, selected for NASA's Micro-g NExT program.</p>
-        <p><span class="todo">[Fill in: the challenge NASA posed, who was on the team, and what you were responsible for.]</span></p>
-      </section>
-
-      <!-- ============ REQUIREMENTS / SPECS ============ -->
-      <section class="section reading">
-        <div class="kicker"><span class="rule"></span> By the Numbers</div>
-        <h2>Small, light, and fault tolerant</h2>
-        <p>The dock is machined from 6061-T6 aluminum and uses a dual-actuation, single-fault-tolerant locking mechanism, so a single failure can't release the tool.</p>
-        <ul class="specs">
-          <li><span class="label">NASA compliance requirements met</span><span class="value">16 / 16</span></li>
-          <li><span class="label">Retention load</span><span class="value">15 lb</span></li>
-          <li><span class="label">Safety factor at retention load</span><span class="value">2.0+</span></li>
-          <li><span class="label">Mass</span><span class="value">0.69 lb</span></li>
-          <li><span class="label">Envelope</span><span class="value">2.5 × 3.97 × 2.99 in</span></li>
-          <li><span class="label">Material</span><span class="value">6061-T6 aluminum</span></li>
-        </ul>
-      </section>
-
-      <!-- ============ DESIGN ============
-           To add an image, replace a <div class="placeholder">…</div> with:
-           <div class="frame"><img src="assets/nasa/your-image.png" alt="describe the image" loading="lazy" /></div> -->
-      <section class="section reading">
-        <div class="kicker"><span class="rule"></span> Design</div>
-        <h2>The locking mechanism</h2>
-        <p><span class="todo">[Fill in: how the dual-actuation lock works, how a tool is captured and released, and why you chose this approach over alternatives.]</span></p>
-        <figure>
-          <div class="placeholder"><span>CAD render — assets/nasa/…</span></div>
-          <figcaption><b>Mechanism —</b> <span class="todo">[Fill in caption.]</span></figcaption>
+        <p>During a spacewalk, every tool an astronaut carries has to be stowed securely and retrieved with a pressurized glove. Our project, selected for NASA's Micro-g NExT program, is a passive capture dock built for that job.</p>
+        <p>We designed the dock for one-handed, blind insertion. Its simple cylindrical shape maximizes the mating surface while staying light and unobtrusive. To lock a tool in, you press it into the dock and twist: flanges on the tool interface slide into notches, and a spring-loaded plunger provides the holding force. To release it, you press and twist the other way. Our CAD model includes a pin that drops into place to further secure the tool, but after talking with astronauts on site, we learned it was unnecessary. Because we had designed for easy assembly, we could remove the pin without modifying any other part.</p>
+        <!-- Interactive 3D model: assets/nasa/tool-dock.glb (built from the Onshape assembled +
+             exploded exports). Drag to rotate; the slider moves every part to its exploded position. -->
+        <!-- data-labels: CAD part name -> label text shown when fully exploded. Add or rename freely;
+             parts not listed (e.g. the screws) get no label. -->
+        <figure class="model-viewer" data-explode-viewer data-src="assets/nasa/tool-dock.glb"
+                data-labels='{"Tool_Interface": "Tool interface", "Rotation_Chamber": "Rotation chamber", "Piston_Chamber": "Piston chamber", "Piston": "Piston", "Pin": "Pin", "Pin Chamber": "Pin chamber", "Pin Handle": "Pin handle"}'>
+          <div class="mv-stage">
+            <img class="mv-poster" src="assets/nasa/tool-dock-poster.jpg" alt="Render of the assembled tool dock: a round aluminum body with a tool interface plate on top and a pull-pin handle on the side" />
+            <canvas class="mv-canvas" aria-label="Interactive 3D model of the tool dock. Drag to rotate; use the slider below to explode the assembly."></canvas>
+            <span class="mv-status">Loading 3D model…</span>
+            <span class="mv-hint">Drag to rotate</span>
+          </div>
+          <div class="mv-controls">
+            <div class="mv-range">
+              <span class="mv-label">Assembled</span>
+              <input type="range" class="mv-slider" min="0" max="100" value="0" step="1" aria-label="Explode the assembly" aria-valuetext="Assembled" disabled />
+              <span class="mv-label">Exploded</span>
+            </div>
+            <div class="mv-buttons">
+              <button type="button" class="mv-reset mv-labels" aria-pressed="false" disabled title="Drag the slider to Exploded to show part labels">Show labels</button>
+              <button type="button" class="mv-reset" disabled>Reset view</button>
+            </div>
+          </div>
+          <figcaption><b>Explore the assembly —</b> drag the slider to take the dock apart and see how the tool interface, rotation chamber, piston, and pull-pin fit together.</figcaption>
         </figure>
       </section>
 
-      <!-- ============ ANALYSIS & TESTING ============ -->
+      <!-- ============ A WEEK AT JSC ============ -->
       <section class="section reading">
-        <div class="kicker"><span class="rule"></span> Analysis &amp; Testing</div>
-        <h2>Proving it out</h2>
-        <p><span class="todo">[Fill in: how you verified the 15 lb retention load and 2.0+ safety factor (FEA, hand calcs, physical testing), and how you checked the 16 requirements.]</span></p>
-        <figure>
-          <div class="placeholder"><span>Analysis / test photo — assets/nasa/…</span></div>
-          <figcaption><b>Testing —</b> <span class="todo">[Fill in caption.]</span></figcaption>
+        <div class="kicker"><span class="rule"></span> The Trip</div>
+        <h2>A week at Johnson Space Center</h2>
+        <p>Our proposal was one of ten accepted out of hundreds of submissions, which earned us a trip to Johnson Space Center to meet NASA engineers and astronauts. We tested our dock in the Neutral Buoyancy Laboratory, where divers gave us feedback and helped us uncover failure modes. NASA is now building on the best elements of our design for the tool that will replace its current solution. We also toured JSC, talked with three astronauts, and saw prototype lunar rovers, spacesuits, and landers being developed for Artemis.</p>
+        <!-- Trip carousel: to add a slide, copy a <figure class="slide"> block.
+             Captions are the <figcaption> under each image. -->
+        <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Photos from the trip to Johnson Space Center">
+          <div class="carousel-track" tabindex="0">
+            <figure class="slide">
+              <div class="slide-media"><img src="assets/nasa/trip-0-dock.jpg" alt="The finished aluminum tool dock: the round receptacle with red-and-white striped pinch-point markings beside the tool interface plate" loading="lazy" /></div>
+              <figcaption><b>The dock —</b> the finished receptacle and tool interface, marked with red-and-white pinch-point stripes.</figcaption>
+            </figure>
+            <figure class="slide">
+              <div class="slide-media"><img src="assets/nasa/trip-0-saturn-v.jpg" alt="Five team members standing in front of a Saturn V rocket on display" loading="lazy" /></div>
+              <figcaption><b>Saturn V —</b> the team in front of the Saturn V rocket at Johnson Space Center.</figcaption>
+            </figure>
+            <figure class="slide">
+              <div class="slide-media"><img src="assets/nasa/trip-1-selfie.jpg" alt="The team with astronaut Christina Koch, who is wearing a blue NASA flight suit" loading="lazy" /></div>
+              <figcaption><b>The team —</b> showing our dock to astronaut Christina Koch, a mission specialist on Artemis II.</figcaption>
+            </figure>
+            <figure class="slide">
+              <div class="slide-media"><img src="assets/nasa/trip-3-engineering.jpg" alt="NASA engineers and team members examining the tool dock hardware at a table covered in parts and tools" loading="lazy" /></div>
+              <figcaption><b>Engineering —</b> NASA engineers reviewing our design with the team.</figcaption>
+            </figure>
+            <figure class="slide">
+              <div class="slide-media"><img src="assets/nasa/trip-4-lander.jpg" alt="Team selfie in front of a crew capsule" loading="lazy" /></div>
+              <figcaption><b>Spacecraft —</b> up close with a crew capsule.</figcaption>
+            </figure>
+            <figure class="slide">
+              <div class="slide-media"><img src="assets/nasa/trip-5-mission-control.jpg" alt="Mission control room with rows of consoles facing a wall of large screens" loading="lazy" /></div>
+              <figcaption><b>Mission control —</b> touring ISS Mission Control, where we watched the team respond to an emergency ahead of a spacewalk.</figcaption>
+            </figure>
+          </div>
+          <div class="carousel-ctrl">
+            <span class="carousel-count" aria-live="polite"></span>
+            <div class="carousel-dots"></div>
+            <div class="carousel-btns">
+              <button type="button" class="cbtn" data-prev aria-label="Previous slide">←</button>
+              <button type="button" class="cbtn" data-next aria-label="Next slide">→</button>
+            </div>
+          </div>
+        </div>
+        <!-- ============ PROPOSAL READER ============
+             Pages are images (assets/nasa/proposal/page-NN.jpg) rendered from the redacted PDF
+             assets/nasa/hold-proposal.pdf, so they read on any device. The PDF has searchable text. -->
+        <div class="poster-label doc-label">
+          <h2>Our Accepted Proposal</h2>
+          <div class="rule"></div>
+        </div>
+        <figure class="doc-reader" data-doc-reader>
+          <div class="doc-bar">
+            <span><b>HOLD: Hub for Latching and Docking</b> — NASA Micro-g NExT</span>
+            <span class="doc-count" aria-live="polite">14 pages</span>
+          </div>
+          <div class="doc-scroll" tabindex="0" role="region" aria-label="Proposal pages, scrollable">
+            <img class="doc-page" src="assets/nasa/proposal/page-01.jpg" width="1200" height="1553" loading="lazy" alt="Proposal cover: HOLD, Hub for Latching and Docking, University of California, Berkeley, with the team members listed" />
+            <img class="doc-page" src="assets/nasa/proposal/page-02.jpg" width="1200" height="1553" loading="lazy" alt="Page 2 of the HOLD proposal" />
+            <img class="doc-page" src="assets/nasa/proposal/page-03.jpg" width="1200" height="1553" loading="lazy" alt="Page 3 of the HOLD proposal" />
+            <img class="doc-page" src="assets/nasa/proposal/page-04.jpg" width="1200" height="1553" loading="lazy" alt="Page 4 of the HOLD proposal" />
+            <img class="doc-page" src="assets/nasa/proposal/page-05.jpg" width="1200" height="1553" loading="lazy" alt="Page 5 of the HOLD proposal" />
+            <img class="doc-page" src="assets/nasa/proposal/page-06.jpg" width="1200" height="1553" loading="lazy" alt="Page 6 of the HOLD proposal" />
+            <img class="doc-page" src="assets/nasa/proposal/page-07.jpg" width="1200" height="1553" loading="lazy" alt="Page 7 of the HOLD proposal" />
+            <img class="doc-page" src="assets/nasa/proposal/page-08.jpg" width="1200" height="1553" loading="lazy" alt="Page 8 of the HOLD proposal" />
+            <img class="doc-page" src="assets/nasa/proposal/page-09.jpg" width="1200" height="1553" loading="lazy" alt="Page 9 of the HOLD proposal" />
+            <img class="doc-page" src="assets/nasa/proposal/page-10.jpg" width="1200" height="1553" loading="lazy" alt="Page 10 of the HOLD proposal" />
+            <img class="doc-page" src="assets/nasa/proposal/page-11.jpg" width="1200" height="1553" loading="lazy" alt="Page 11 of the HOLD proposal" />
+            <img class="doc-page" src="assets/nasa/proposal/page-12.jpg" width="1200" height="1553" loading="lazy" alt="Page 12 of the HOLD proposal" />
+            <img class="doc-page" src="assets/nasa/proposal/page-13.jpg" width="1200" height="1553" loading="lazy" alt="Page 13 of the HOLD proposal" />
+            <img class="doc-page" src="assets/nasa/proposal/page-14.jpg" width="1200" height="1553" loading="lazy" alt="Page 14 of the HOLD proposal" />
+          </div>
+          <figcaption><b>Proposal —</b> scroll inside the frame to read. Contact details and signatures have been removed from this public copy.</figcaption>
         </figure>
-      </section>
-
-      <!-- ============ OUTCOME ============ -->
-      <section class="section reading">
-        <div class="kicker"><span class="rule"></span> Outcome</div>
-        <h2>What came of it</h2>
-        <p><span class="todo">[Fill in: results, what you learned, and what you'd do differently.]</span></p>
+        <div class="poster-actions">
+          <a href="assets/nasa/hold-proposal.pdf" target="_blank" rel="noopener" class="link-cta">Open PDF <span class="arrow">↗</span></a>
+          <a href="assets/nasa/hold-proposal.pdf" download class="link-cta">Download <span class="arrow">↓</span></a>
+        </div>
       </section>
     </article>
   </main>
@@ -119,5 +174,16 @@
     <div class="made">Made with <b>♥</b> by <b>Nicholas</b></div>
   </footer>
 
+  <script src="js/carousel.js"></script>
+  <script src="js/doc-reader.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/explode-viewer.js"></script>
 </body>
 </html>

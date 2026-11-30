@@ -9,26 +9,22 @@
 <meta property="og:title" content="Nicholas Gellerman — Portfolio" />
 <meta property="og:description" content="Hardware and software projects spanning particle detector tooling, NASA spacewalk hardware, and autonomous robotics." />
 <meta property="og:url" content="https://ngellerman.github.io/" />
-<meta property="og:image" content="https://ngellerman.github.io/assets/sensor-array.jpg" />
+<meta property="og:image" content="https://ngellerman.github.io/assets/og-preview.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Portrait of Nicholas Gellerman" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/site.css" />
+<script>
+  // Hide [data-reveal] elements before first paint so they can fade in (see js/reveal.js).
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.documentElement.classList.add('reveal-ready');
+</script>
 <style>
-  /* ---------- HERO ---------- */
-  .hero { padding-top: clamp(48px, 10vw, 110px); padding-bottom: clamp(28px, 5vw, 56px); text-align: center; }
-  .hero h1 {
-    margin: 0; font-weight: 700; letter-spacing: -0.04em; line-height: 0.92;
-    font-size: clamp(40px, 8vw, 95px); text-transform: uppercase;
-    text-wrap: balance;
-  }
-  .hero-tag {
-    display: block; margin-top: clamp(20px, 3vw, 36px);
-    font-family: var(--mono); font-size: clamp(14px, 1.8vw, 20px); color: var(--muted);
-  }
-
   /* ---------- COLUMNS ---------- */
   .columns {
     display: grid; grid-template-columns: 1fr 1fr;
@@ -85,41 +81,40 @@
   .ph.portrait { aspect-ratio: 4 / 5; }
   .ph img, .ph video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-  /* ---------- ABOUT & CONTACT ---------- */
-  .about { padding-top: clamp(72px, 10vw, 130px); padding-bottom: clamp(56px, 8vw, 100px); scroll-margin-top: 68px; }
+  /* ---------- INTRO (top of page): photo + name, bio, and links ---------- */
+  .about { padding-top: clamp(40px, 7vw, 96px); scroll-margin-top: 88px; }
   .about-grid {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: clamp(28px, 5vw, 64px); align-items: start;
+    gap: clamp(28px, 5vw, 64px); align-items: center;
   }
-  .about-body h3 {
-    margin: 0 0 18px; font-weight: 700; letter-spacing: -0.025em;
-    line-height: 1.1; font-size: clamp(24px, 2.8vw, 34px); text-wrap: balance;
+  .about-body h1 {
+    margin: 0; font-weight: 700; letter-spacing: -0.04em; line-height: 0.92;
+    font-size: clamp(40px, 6.2vw, 80px); text-transform: uppercase; text-wrap: balance;
+  }
+  .about-body .about-lead {
+    margin: clamp(16px, 2vw, 24px) 0 18px; font-weight: 600; letter-spacing: -0.02em;
+    font-size: clamp(20px, 2.3vw, 28px); line-height: 1.2; color: var(--fg); text-wrap: balance;
   }
   .about-body p {
     margin: 0 0 18px; font-size: 17px; line-height: 1.7; color: #2a2a2a; text-wrap: pretty;
   }
-  .contact-list {
-    list-style: none; margin: clamp(28px, 4vw, 40px) 0 0; padding: 0;
-    border-top: 1px solid var(--line-strong);
+  .contact-links {
+    list-style: none; padding: 0; margin: clamp(22px, 3vw, 32px) 0 0;
+    display: flex; flex-wrap: wrap; gap: 10px 12px;
   }
-  .contact-list li {
-    display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: baseline;
-    padding: 16px 0; border-bottom: 1px solid var(--line);
+  .contact-links a {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 9px 18px; border: 1.5px solid var(--fg); border-radius: 100px;
+    transition: background .2s ease, color .2s ease;
   }
-  .contact-list .label {
-    font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--muted);
-  }
-  .contact-list a { font-size: 17px; overflow-wrap: anywhere; }
-  .contact-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .contact-links a:hover { background: var(--fg); color: var(--bg); }
+  .contact-links a.todo { background: #fff4b8; }
 
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 760px) {
     .columns, .about-grid { grid-template-columns: 1fr; }
-    .about-photo { max-width: 320px; }
-  }
-  @media (max-width: 480px) {
-    .contact-list li { grid-template-columns: 1fr; gap: 4px; }
+    .about-photo { max-width: 320px; order: 2; } /* phones: bio before the photo */
   }
 </style>
 </head>
@@ -137,10 +132,27 @@
   </header>
 
   <main id="top">
-    <!-- ============ HERO ============ -->
-    <section class="wrap hero">
-      <h1>Nicholas Gellerman</h1>
-      <span class="hero-tag">// builder · designer · maker</span>
+    <!-- ============ INTRO: ABOUT & CONTACT (top of page) ============ -->
+    <section class="wrap about" id="contact">
+      <div class="about-grid" data-reveal>
+        <div class="about-photo">
+          <div class="ph portrait"><img src="assets/headshot.jpg" width="800" height="800" alt="Portrait of Nicholas Gellerman" style="object-position: 58% center;" /></div>
+        </div>
+
+        <div class="about-body">
+          <h1>Nicholas Gellerman</h1>
+          <p class="about-lead">I am an engineering student who loves building things</p>
+          <p>Berkeley Mechanical Engineering 2027. I am excited by complicated and impactful work. Right now I am exploring human-robot interaction, space, and medical devices</p>
+          <p>Looking for internships or full-time roles in robotics, starting May 2027.</p>
+
+          <ul class="contact-links">
+            <li><a href="mailto:nicholasgellerman@berkeley.edu" title="nicholasgellerman@berkeley.edu">Email <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/nicholas-gellerman/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/Ngellerman" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- ============ PROJECTS — TWO COLUMNS ============ -->
@@ -148,28 +160,28 @@
       <div class="columns">
         <!-- HARDWARE COLUMN -->
         <div class="col">
-          <div class="section-label" id="hardware">
+          <div class="section-label" id="hardware" data-reveal>
             <h2>Hardware</h2>
             <div class="rule"></div>
             <span class="count">02</span>
           </div>
 
-          <article class="project">
+          <article class="project" data-reveal>
             <div class="pj-media"><div class="ph"><img src="assets/sensor-array.jpg" style="object-position: center 75%;" alt="Silicon sensor PCB arrays mounted on an optical table with test boards and cabling" /></div></div>
             <div class="pj-body">
               <span class="pj-num">01</span>
-              <h3>Particle Accelerator Sensor Array</h3>
-              <p>Designed a vacuum-based alignment jig for the Silicon Vertex Detector on the Electron Ion Collider, hitting 0.14mm precision across ~2,300 sensor mountings. Delivered 20 silicon PCB arrays validated at CERN and now in active use at LBNL.</p>
+              <h3>Manufacturing a Particle Accelerator Sensor Array</h3>
+              <p>Vacuum alignment tooling for a particle detector on the Electron Ion Collider — 0.14 mm precision across ~2,300 sensor mountings, plus 20 sensor boards validated at CERN.</p>
               <a href="sensor-array.html" class="link-cta">Read Project <span class="arrow">↗</span></a>
             </div>
           </article>
 
-          <article class="project">
+          <article class="project" data-reveal>
             <div class="pj-media"><div class="ph"><video data-src="assets/video/microg.mp4" poster="assets/video/microg.jpg" loop muted playsinline preload="none" aria-label="NASA Micro-g NExT passive capture tool dock demonstration"></video></div></div>
             <div class="pj-body">
               <span class="pj-num">02</span>
               <h3>NASA Micro-g NExT — Passive Capture Tool Dock</h3>
-              <p>A passive capture tool dock for spacewalk operations in low Earth orbit, selected for NASA's Micro-g NExT program. The dual-actuation, single-fault-tolerant locking mechanism is machined from 6061-T6 aluminum and clears all 16 NASA compliance requirements — holding a 15 lb retention load at a 2.0+ safety factor while weighing just 0.69 lb inside a 2.5 × 3.97 × 2.99 in envelope.</p>
+              <p>A spacewalk tool dock selected for NASA's Micro-g NExT program: a 0.69 lb, single-fault-tolerant lock that holds 15 lb and meets all 16 NASA requirements.</p>
               <a href="nasa-microg.html" class="link-cta">Read Project <span class="arrow">↗</span></a>
             </div>
           </article>
@@ -177,80 +189,35 @@
 
         <!-- SOFTWARE COLUMN -->
         <div class="col">
-          <div class="section-label" id="software">
+          <div class="section-label" id="software" data-reveal>
             <h2>Software</h2>
             <div class="rule"></div>
-            <span class="count">03</span>
+            <span class="count">02</span>
           </div>
 
-          <article class="project">
+          <article class="project" data-reveal>
             <div class="pj-media"><div class="ph"><video data-src="assets/video/lego-robot.mp4" poster="assets/video/lego-robot.jpg" loop muted playsinline preload="none" aria-label="UR7e robot arm assembling Duplo Lego bricks"></video></div></div>
             <div class="pj-body">
               <span class="pj-num">03</span>
-              <h3>Robot Lego Assembler</h3>
-              <p>A full-stack robotic pipeline, built in ROS2, that autonomously assembles arbitrary Duplo Lego builds with a UR7e arm. A 3D point-cloud vision system pairs DBSCAN clustering with LAB color classification to read brick poses and colors at a near-100% detection rate, while an inverse-kinematics motion planner lands placements at 85% success under tight press-fit tolerances.</p>
+              <h3>Robotic Lego Assembly</h3>
+              <p>A ROS2 pipeline that lets a UR7e arm build user-designed Duplo sets on its own, with near-100% brick detection and 85% placement success.</p>
               <a href="lego-robot.html" class="link-cta">Read Project <span class="arrow">↗</span></a>
             </div>
           </article>
 
-          <article class="project">
+          <article class="project" data-reveal>
             <div class="pj-media"><div class="ph"><video data-src="assets/video/snoscout.mp4" poster="assets/video/snoscout.jpg" loop muted playsinline preload="none" aria-label="SnoScout avalanche rescue rover in operation"></video></div></div>
             <div class="pj-body">
               <span class="pj-num">04</span>
               <h3>SnoScout — Advanced Avalanche Rescue</h3>
-              <p>A ground-based search-and-rescue rover that autonomously homes in on buried avalanche beacons. A software-defined radio feeds a custom GNU Radio pipeline that extracts the 457kHz beacon signal in real time, and a GPS-encoder sensor fusion system uses DBSCAN clustering over SNR-weighted geospatial data to pinpoint where the victim lies.</p>
+              <p>An autonomous rover that finds buried avalanche beacons, fusing a software-defined radio with GPS to pinpoint where a victim lies.</p>
               <a href="snoscout.html" class="link-cta">Read Project <span class="arrow">↗</span></a>
             </div>
           </article>
 
-          <!-- TODO: swap the placeholder box below for a real image or video, e.g.
-               <img src="assets/orchestration.jpg" alt="..." />  or
-               <video data-src="assets/orchestration.mp4" loop muted playsinline preload="none" aria-label="..."></video> -->
-          <article class="project">
-            <div class="pj-media"><div class="ph"><span>Image / video coming soon</span></div></div>
-            <div class="pj-body">
-              <span class="pj-num">05</span>
-              <h3>Robotics Orchestration</h3>
-              <p><span class="todo">[Fill in: 2–3 sentences on what the system does, the stack you built it with, and the headline result — same style as the cards above.]</span></p>
-              <a href="robotics-orchestration.html" class="link-cta">Read Project <span class="arrow">↗</span></a>
-            </div>
-          </article>
         </div>
       </div>
     </div>
-
-    <!-- ============ ABOUT & CONTACT ============
-         Fill in the yellow-highlighted placeholders, then delete class="todo"
-         from each one so the highlight goes away. -->
-    <section class="wrap about" id="contact">
-      <div class="section-label">
-        <h2>About &amp; Contact</h2>
-        <div class="rule"></div>
-      </div>
-
-      <div class="about-grid">
-        <!-- PHOTO: add your headshot to assets/ and replace the <span> below with:
-             <img src="assets/headshot.jpg" alt="Portrait of Nicholas Gellerman" /> -->
-        <div class="about-photo">
-          <div class="ph portrait"><span>Your photo here</span></div>
-        </div>
-
-        <div class="about-body">
-          <h3>I am an engineering student who loves building things</span></h3>
-          <p>Berkeley Mechanical Engineering 2027. I am excited by complicated and impactful work, right now I am exploring human-robot interaction, space, and medical devices</span></p>
-          <p>Looking for internships or full-time roles in robotics, starting May 2027.</span></p>
-
-          <ul class="contact-list">
-            <!-- Replace each href and link text with your real details. -->
-            <li><span class="label">Email</span><a href="mailto:nicholasgellerman@berkeley.edu">nicholasgellerman@berkeley.edu</span></a></li>
-            <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/nicholas-gellerman/" target="_blank" rel="noopener">https://www.linkedin.com/in/nicholas-gellerman/</span></a></li>
-            <li><span class="label">GitHub</span><a href="https://github.com/Ngellerman" target="_blank" rel="noopener">github.com/Ngellerman</a></li>
-            <!-- Add your resume as assets/resume.pdf -->
-            <li><span class="label">Resume</span><a href="assets/resume.pdf" target="_blank" rel="noopener"><span class="todo">Download PDF ↗</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -283,5 +250,6 @@
       vids.forEach((v) => io.observe(v));
     })();
   </script>
+  <script src="js/reveal.js"></script>
 </body>
 </html>

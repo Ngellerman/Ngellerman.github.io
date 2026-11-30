@@ -63,18 +63,25 @@
       </section>
 
       <!-- ============ POSTER ============ -->
-      <section class="poster-block">
-        <div class="poster-label reading">
+      <!-- Poster shown as an image (assets/snoscout/poster.jpg, rendered from the PDF) so it
+           loads fast and works on phones; clicking it opens the full-resolution PDF. -->
+      <section class="poster-block reading">
+        <div class="poster-label">
           <h2>Project Poster</h2>
           <div class="rule"></div>
         </div>
-        <div class="reading">
-          <div class="poster-frame">
-            <iframe src="assets/SnoScout-Poster.pdf#view=FitH" title="SnoScout project poster"></iframe>
-          </div>
-          <div class="poster-actions">
-            <a href="assets/SnoScout-Poster.pdf" target="_blank" rel="noopener" class="link-cta">Open Full Poster <span class="arrow">↗</span></a>
-          </div>
+        <figure>
+          <a href="assets/SnoScout-Poster.pdf" target="_blank" rel="noopener" class="poster-link" aria-label="Open the full-resolution SnoScout poster (PDF)">
+            <div class="frame">
+              <img src="assets/snoscout/poster.jpg" width="2000" height="1500" loading="lazy"
+                   alt="SnoScout research poster: background on avalanche rescue, hardware architecture and CAD, data pipeline and signal processing, state transition diagram, manufacturing, DBSCAN clustering algorithm, conclusions, and future work" />
+            </div>
+          </a>
+          <figcaption><b>Poster —</b> click to open the full-resolution PDF and zoom in.</figcaption>
+        </figure>
+        <div class="poster-actions">
+          <a href="assets/SnoScout-Poster.pdf" target="_blank" rel="noopener" class="link-cta">Open PDF <span class="arrow">↗</span></a>
+          <a href="assets/SnoScout-Poster.pdf" download class="link-cta">Download <span class="arrow">↓</span></a>
         </div>
       </section>
     </article>
