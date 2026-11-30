@@ -30,6 +30,16 @@ function init(el) {
   const slider = el.querySelector('.mv-slider');
   const resetBtn = el.querySelector('.mv-reset:not(.mv-labels)');
   const labelsBtn = el.querySelector('.mv-labels');
+  // Until the visitor touches the model it turns slowly (a cue that it can be rotated) and a
+  // hint sits over it. The first drag, scroll, slider move or button press ends both.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let idle = true;
+  const endIdle = () => { if (idle) { idle = false; el.classList.add('is-touched'); } };
+  stage.addEventListener('pointerdown', endIdle);
+  stage.addEventListener('wheel', endIdle, { passive: true });
+  el.querySelectorAll('.mv-slider, .mv-reset').forEach((c) => {
+    c.addEventListener('input', endIdle); c.addEventListener('click', endIdle);
+  });
   // Part labels: data-labels='{"Part name in CAD": "Label text", ...}'. Unlisted parts get no label.
   const labelNames = JSON.parse(el.dataset.labels || '{}');
   const labelLayer = document.createElement('div');
@@ -107,7 +117,9 @@ function init(el) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   loader.load(el.dataset.src, (gltf) => {
     const model = new THREE.Group();
-    model.rotation.x = -Math.PI / 2; // CAD is Z-up; three.js is Y-up
+    // Displayed on its side with the pin handle upright: the CAD's X axis (pin handle) points up
+    // (+Y) and its Z axis (tool interface end) stays horizontal, facing the default view.
+    model.rotation.z = Math.PI / 2;
     model.add(gltf.scene);
     scene.add(model);
 
@@ -190,6 +202,7 @@ function init(el) {
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   slider.addEventListener('input', () => {
     const t = slider.value / 100;
+    slider.style.setProperty('--p', `${slider.value}%`); // filled part of the track (css/post.css)
     explodeT = ease(t);
     setExplode(explodeT);
     applyDistance();
@@ -268,9 +281,18 @@ function init(el) {
   }
 
   // Only render while the viewer is on screen.
-  let running = false, visible = true;
-  function frame() {
+  let running = false, visible = true, lastT = 0;
+  const yAxis = new THREE.Vector3(0, 1, 0), spinOffset = new THREE.Vector3();
+  function frame(t) {
     if (!running) return;
+    const dt = lastT ? Math.min((t - lastT) / 1000, 0.1) : 0;
+    lastT = t;
+    if (idle && !reduceMotion && dt) {
+      // Turntable: orbit the camera about the vertical axis, about 1 turn every 20 s.
+      spinOffset.copy(camera.position).sub(controls.target).applyAxisAngle(yAxis, dt * 0.32);
+      camera.position.copy(controls.target).add(spinOffset);
+      camera.lookAt(controls.target);
+    }
     controls.update();
     lightRig.quaternion.copy(camera.quaternion);
     renderer.render(scene, camera);
@@ -280,6 +302,6 @@ function init(el) {
   function start() { if (!running && visible && home) { running = true; requestAnimationFrame(frame); } }
   new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
-    if (visible) start(); else running = false;
+    if (visible) start(); else { running = false; lastT = 0; }
   }).observe(stage);
 }

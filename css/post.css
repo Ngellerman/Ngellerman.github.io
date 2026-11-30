@@ -185,7 +185,7 @@ figcaption b { color: var(--fg); font-weight: 700; }
 /* ---------- CAROUSEL ----------
    Markup: <div class="carousel" data-carousel> <div class="carousel-track"> <figure class="slide">…
    Behaviour lives in js/carousel.js. Swipeable on touch, arrow keys on desktop. */
-.carousel { margin-top: clamp(28px, 4vw, 40px); }
+.carousel { position: relative; margin-top: clamp(28px, 4vw, 40px); }
 .carousel-track {
   position: relative;
   display: flex; overflow-x: auto; overscroll-behavior-x: contain;
@@ -208,6 +208,22 @@ figcaption b { color: var(--fg); font-weight: 700; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   margin-top: 6px;
 }
+/* Back / forward buttons laid over the photo, centered on its left and right edges.
+   js/carousel.js sets --media-h to the photo's height so they skip the caption. */
+.carousel-nav {
+  position: absolute; top: calc(var(--media-h, 75%) / 2); z-index: 2;
+  transform: translateY(-50%);
+  width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(10,10,10,0.15); background: rgba(255,255,255,0.88); color: var(--fg);
+  display: grid; place-items: center; font-family: var(--mono); font-size: 17px;
+  box-shadow: 0 4px 14px -6px rgba(10,10,10,0.4);
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.carousel-nav.prev { left: 14px; }
+.carousel-nav.next { right: 14px; }
+.carousel-nav:hover { background: var(--fg); color: var(--bg); transform: translateY(-50%) scale(1.06); }
+.carousel-nav:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+@media (max-width: 560px) { .carousel-nav { width: 38px; height: 38px; font-size: 15px; } .carousel-nav.prev { left: 8px; } .carousel-nav.next { right: 8px; } }
 .carousel-count { font-family: var(--mono); font-size: 13px; color: var(--muted); min-width: 4.5em; }
 .carousel-dots { display: flex; gap: 10px; }
 .carousel-dots button {
@@ -243,48 +259,81 @@ figcaption b { color: var(--fg); font-weight: 700; }
   font-family: var(--mono); font-size: 12px; color: var(--muted);
 }
 .model-viewer.is-ready .mv-status { display: none; }
-.mv-hint {
-  position: absolute; right: 14px; bottom: 12px; display: none;
-  font-family: var(--mono); font-size: 12px; color: var(--muted); pointer-events: none;
+/* "Interactive 3D" badge (always shown) and a centered hint that fades after first use. */
+.mv-badge {
+  position: absolute; left: 12px; top: 12px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em;
+  color: var(--fg); background: rgba(255,255,255,0.9);
+  border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 11px 5px 9px;
+  pointer-events: none;
 }
-.model-viewer.is-ready .mv-hint { display: block; }
+.model-viewer.is-error .mv-badge { display: none; }
+.mv-hint {
+  position: absolute; left: 50%; bottom: 16px; z-index: 2;
+  transform: translateX(-50%); white-space: nowrap;
+  font-family: var(--mono); font-size: 12px; color: var(--bg);
+  background: rgba(10,10,10,0.82); border-radius: 999px; padding: 7px 14px;
+  pointer-events: none; opacity: 0; transition: opacity .4s ease;
+}
+.model-viewer.is-ready .mv-hint { opacity: 1; }
+.model-viewer.is-ready.is-touched .mv-hint { opacity: 0; }
+@media (max-width: 560px) { .mv-hint { font-size: 11px; white-space: normal; text-align: center; width: max-content; max-width: 85%; } }
 
+/* Control bar under the model: a filled slider track with a large thumb, and pill buttons. */
 .mv-controls {
-  display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap;
-  margin-top: 18px;
+  display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap;
+  margin-top: 14px; padding: 16px 20px;
+  border: 1px solid var(--line-strong); background: #fafafa;
 }
 .mv-label {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--muted);
+  font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--fg);
 }
-.mv-range { display: flex; align-items: center; gap: 14px; flex: 1 1 320px; }
+.mv-range { display: flex; align-items: center; gap: 16px; flex: 1 1 340px; }
 .mv-slider {
-  -webkit-appearance: none; appearance: none; flex: 1; height: 28px;
+  --p: 0%;
+  -webkit-appearance: none; appearance: none; flex: 1; height: 36px;
   background: transparent; cursor: pointer; margin: 0;
 }
 .mv-slider:disabled { cursor: default; opacity: 0.4; }
-.mv-slider::-webkit-slider-runnable-track { height: 1.5px; background: var(--fg); }
-.mv-slider::-moz-range-track { height: 1.5px; background: var(--fg); }
+/* Track: filled black up to the thumb (--p is set by js/explode-viewer.js), grey after. */
+.mv-slider::-webkit-slider-runnable-track {
+  height: 8px; border-radius: 999px;
+  background: linear-gradient(to right, var(--fg) var(--p), #d9d9de var(--p));
+}
+.mv-slider::-moz-range-track { height: 8px; border-radius: 999px; background: #d9d9de; }
+.mv-slider::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--fg); }
 .mv-slider::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 20px; height: 20px; margin-top: -9.25px;
-  border-radius: 50%; background: var(--bg); border: 1.5px solid var(--fg);
-  transition: background .15s ease;
+  -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px;
+  border-radius: 50%; background: var(--fg); border: 4px solid var(--bg);
+  box-shadow: 0 0 0 1.5px var(--fg), 0 4px 12px -3px rgba(10,10,10,0.45);
+  transition: transform .15s ease;
 }
 .mv-slider::-moz-range-thumb {
-  width: 18px; height: 18px; border-radius: 50%;
-  background: var(--bg); border: 1.5px solid var(--fg);
+  width: 22px; height: 22px; border-radius: 50%; background: var(--fg); border: 4px solid var(--bg);
+  box-shadow: 0 0 0 1.5px var(--fg), 0 4px 12px -3px rgba(10,10,10,0.45);
+  transition: transform .15s ease;
 }
-.mv-slider:hover::-webkit-slider-thumb, .mv-slider:active::-webkit-slider-thumb { background: var(--fg); }
-.mv-slider:hover::-moz-range-thumb, .mv-slider:active::-moz-range-thumb { background: var(--fg); }
+.mv-slider:not(:disabled):hover::-webkit-slider-thumb, .mv-slider:active::-webkit-slider-thumb { transform: scale(1.12); }
+.mv-slider:not(:disabled):hover::-moz-range-thumb, .mv-slider:active::-moz-range-thumb { transform: scale(1.12); }
 .mv-slider:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 .mv-reset {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
-  background: none; border: 0; border-bottom: 1.5px solid var(--fg); padding: 0 0 3px;
+  font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--bg); border: 1.5px solid var(--fg); border-radius: 999px; padding: 10px 18px;
   color: var(--fg); cursor: pointer;
+  transition: background .2s ease, color .2s ease;
 }
-.mv-reset:disabled { opacity: 0.4; cursor: default; }
-.mv-buttons { display: flex; gap: 22px; }
-.mv-reset[aria-pressed="true"] { background: var(--fg); color: var(--bg); padding: 2px 6px 3px; }
+.mv-reset:not(:disabled):hover { background: var(--fg); color: var(--bg); }
+.mv-reset:disabled { opacity: 0.35; cursor: default; }
+.mv-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.mv-reset[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+@media (max-width: 560px) {
+  .mv-controls { padding: 14px; }
+  .mv-label { font-size: 11px; }
+  .mv-buttons { width: 100%; }
+  .mv-reset { flex: 1; }
+}
 
 /* Floating part labels (shown when fully exploded and toggled on) */
 .mv-label-layer {
@@ -318,17 +367,44 @@ figcaption b { color: var(--fg); font-weight: 700; }
   font-size: clamp(24px, 3.4vw, 34px);
 }
 .embed-intro { margin: 0; font-size: 17px; line-height: 1.7; color: #2a2a2a; text-wrap: pretty; }
+.embed-stage { position: relative; margin-top: clamp(22px, 3vw, 30px); }
 .embed-frame {
   display: block; width: 100%; height: clamp(520px, 75vh, 680px);
-  margin-top: clamp(22px, 3vw, 30px);
   border: 1px solid var(--line-strong); background: #0d1117;
 }
+/* "Interactive builder" badge, bottom-right (the builder uses the other corners itself). */
+.embed-badge {
+  position: absolute; right: 12px; bottom: 12px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em;
+  color: var(--fg); background: rgba(255,255,255,0.92);
+  border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 11px 5px 9px;
+  pointer-events: none;
+}
+/* Start overlay: dims the builder (starter build visible behind) until clicked. */
+.embed-start {
+  position: absolute; inset: 1px; z-index: 1;
+  display: grid; place-content: center; justify-items: center; gap: 12px;
+  border: 0; cursor: pointer; color: #fff;
+  background: rgba(8,10,14,0.55); backdrop-filter: blur(1.5px);
+  transition: background .25s ease;
+}
+.embed-start:hover { background: rgba(8,10,14,0.42); }
+.embed-start-btn {
+  font-family: var(--mono); font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase;
+  background: #fff; color: var(--fg); border-radius: 999px; padding: 12px 22px;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.6);
+  transition: transform .2s ease;
+}
+.embed-start:hover .embed-start-btn { transform: scale(1.05); }
+.embed-start:focus-visible .embed-start-btn { outline: 2px solid #fff; outline-offset: 4px; }
+.embed-start-sub { font-family: var(--mono); font-size: 12px; color: rgba(255,255,255,0.85); }
 .embed-actions { margin-top: 16px; display: flex; gap: 18px 28px; flex-wrap: wrap; align-items: baseline; justify-content: center; }
 .embed-note { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
 /* The builder needs a mouse and a wide screen: on phones/tablets, show a notice instead. */
 .embed-fallback { display: none; }
 @media (max-width: 760px), (hover: none) {
-  .embed-frame { display: none; }
+  .embed-stage { display: none; }
   .embed-fallback {
     display: grid; place-items: center; text-align: center; gap: 10px;
     margin-top: clamp(22px, 3vw, 30px); padding: 36px 20px;

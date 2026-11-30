@@ -52,7 +52,21 @@
     border-top: 1px solid var(--line);
   }
   .project:first-of-type { border-top: 1px solid var(--line-strong); }
-  .pj-media { margin-bottom: 18px; }
+  .pj-media { display: block; margin-bottom: 18px; }
+  /* Media links to the project page; on hover it grows slightly and lifts. */
+  .pj-media .ph {
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+  }
+  @media (hover: hover) {
+    .pj-media:hover .ph {
+      transform: scale(1.03);
+      box-shadow: 0 14px 34px -14px rgba(10,10,10,0.35);
+    }
+  }
+  .project:has(.link-cta:focus-visible) .ph { transform: scale(1.03); }
+  @media (prefers-reduced-motion: reduce) {
+    .pj-media .ph { transition: none; }
+  }
   .pj-num { font-family: var(--mono); font-size: 13px; color: var(--muted); }
   .project h3 {
     margin: 12px 0 14px; font-weight: 700; letter-spacing: -0.025em;
@@ -167,7 +181,7 @@
           </div>
 
           <article class="project" data-reveal>
-            <div class="pj-media"><div class="ph"><img src="assets/sensor-array.jpg" style="object-position: center 75%;" alt="Silicon sensor PCB arrays mounted on an optical table with test boards and cabling" /></div></div>
+            <a class="pj-media" href="sensor-array.html" tabindex="-1" aria-hidden="true"><div class="ph"><img src="assets/sensor-array.jpg" style="object-position: center 75%;" alt="Silicon sensor PCB arrays mounted on an optical table with test boards and cabling" /></div></a>
             <div class="pj-body">
               <span class="pj-num">01</span>
               <h3>Manufacturing a Particle Accelerator Sensor Array</h3>
@@ -177,7 +191,7 @@
           </article>
 
           <article class="project" data-reveal>
-            <div class="pj-media"><div class="ph"><video data-src="assets/video/microg.mp4" poster="assets/video/microg.jpg" loop muted playsinline preload="none" aria-label="NASA Micro-g NExT passive capture tool dock demonstration"></video></div></div>
+            <a class="pj-media" href="nasa-microg.html" tabindex="-1" aria-hidden="true"><div class="ph"><video data-src="assets/video/microg.mp4" poster="assets/video/microg.jpg" loop muted playsinline preload="none" aria-label="NASA Micro-g NExT passive capture tool dock demonstration"></video></div></a>
             <div class="pj-body">
               <span class="pj-num">02</span>
               <h3>NASA Micro-g NExT — Passive Capture Tool Dock</h3>
@@ -196,7 +210,7 @@
           </div>
 
           <article class="project" data-reveal>
-            <div class="pj-media"><div class="ph"><video data-src="assets/video/lego-robot.mp4" poster="assets/video/lego-robot.jpg" loop muted playsinline preload="none" aria-label="UR7e robot arm assembling Duplo Lego bricks"></video></div></div>
+            <a class="pj-media" href="lego-robot.html" tabindex="-1" aria-hidden="true"><div class="ph"><video data-src="assets/video/lego-robot.mp4" poster="assets/video/lego-robot.jpg" loop muted playsinline preload="none" aria-label="UR7e robot arm assembling Duplo Lego bricks"></video></div></a>
             <div class="pj-body">
               <span class="pj-num">03</span>
               <h3>Robotic Lego Assembly</h3>
@@ -206,7 +220,7 @@
           </article>
 
           <article class="project" data-reveal>
-            <div class="pj-media"><div class="ph"><video data-src="assets/video/snoscout.mp4" poster="assets/video/snoscout.jpg" loop muted playsinline preload="none" aria-label="SnoScout avalanche rescue rover in operation"></video></div></div>
+            <a class="pj-media" href="snoscout.html" tabindex="-1" aria-hidden="true"><div class="ph"><video data-src="assets/video/snoscout.mp4" poster="assets/video/snoscout.jpg" loop muted playsinline preload="none" aria-label="SnoScout avalanche rescue rover in operation"></video></div></a>
             <div class="pj-body">
               <span class="pj-num">04</span>
               <h3>SnoScout — Advanced Avalanche Rescue</h3>

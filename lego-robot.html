@@ -60,7 +60,16 @@
         <div class="kicker"><span class="rule"></span> Try It</div>
         <h2>Design a build</h2>
         <p class="embed-intro">This is the builder we used to send designs to the robot. Drag a brick from the inventory onto the plate, then keep stacking. <b>Export Build Plan</b> downloads the same JSON sequence the robot's planner read: each brick's type, color, grid position, and rotation, ordered bottom-up.</p>
-        <iframe class="embed-frame" src="lego-builder.html" title="Interactive Duplo builder" loading="lazy"></iframe>
+        <!-- The builder sits behind a "start" overlay until clicked: it makes clear the frame is
+             interactive, and stops the builder grabbing the scroll wheel as people scroll past. -->
+        <div class="embed-stage" data-embed-start>
+          <iframe class="embed-frame" src="lego-builder.html" title="Interactive Duplo builder" loading="lazy"></iframe>
+          <span class="embed-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10.5a2 2 0 0 1 4 0V12"/><path d="M17 11.5a2 2 0 0 1 4 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.2-3L5 15.5a1.8 1.8 0 0 1 3-2L9 15"/></svg>Interactive builder</span>
+          <button type="button" class="embed-start">
+            <span class="embed-start-btn">Click to start building</span>
+            <span class="embed-start-sub">Drag a brick from the inventory onto the plate</span>
+          </button>
+        </div>
         <div class="embed-fallback">
           <span><b>The builder needs a mouse and a wider screen.</b></span>
           <span>Open this page on a desktop to try it.</span>
@@ -104,5 +113,17 @@
     <div class="made">Made with <b>♥</b> by <b>Nicholas</b></div>
   </footer>
 
+  <script>
+    // Start overlay over the builder: one click removes it and hands focus to the builder.
+    document.querySelectorAll('[data-embed-start]').forEach((stage) => {
+      const btn = stage.querySelector('.embed-start');
+      const frame = stage.querySelector('iframe');
+      btn.addEventListener('click', () => {
+        stage.classList.add('is-started');
+        btn.remove();
+        frame.focus();
+      });
+    });
+  </script>
 </body>
 </html>

@@ -24,6 +24,26 @@
     });
     const dots = Array.from(dotsWrap.children);
 
+    // Back / forward buttons over the photo. They duplicate the buttons below it, so they're
+    // hidden from screen readers and skipped by Tab.
+    [['prev', '←', -1], ['next', '→', 1]].forEach(([cls, glyph, step]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `carousel-nav ${cls}`;
+      b.textContent = glyph;
+      b.tabIndex = -1;
+      b.setAttribute('aria-hidden', 'true');
+      b.addEventListener('click', () => go(index + step));
+      root.appendChild(b);
+    });
+    // Center them on the photo, not the photo plus caption.
+    const media = slides[0].querySelector('.slide-media');
+    if (media) {
+      const setH = () => root.style.setProperty('--media-h', `${media.offsetHeight}px`);
+      new ResizeObserver(setH).observe(media);
+      setH();
+    }
+
     function go(i) {
       i = (i + n) % n;
       track.scrollTo({ left: slides[i].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });

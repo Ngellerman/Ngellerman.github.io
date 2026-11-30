@@ -936,9 +936,38 @@ function animate() {
   controls.update();
   renderer.render(scene, camera);
 }
+// ── STARTER BUILD ─────────────────────────────────────────────────────────────
+// A few bricks already on the plate so visitors see what the builder makes. Each entry:
+// [type, color, gx, gz, rot]. The layer is worked out automatically (lowest valid spot).
+// Reset Build clears it. Edit or empty this list to change the starting scene.
+const STARTER_BUILD = [
+  ['2x4', 'red',    6, 7, 1],
+  ['2x4', 'blue',   6, 9, 1],
+  ['2x2', 'yellow', 6, 8, 0],
+  ['2x2', 'white',  8, 8, 0],
+  ['2x4-fillet-top-both', 'green', 6, 8, 1],
+  ['2x2-cylinder', 'brown', 11, 8, 0],
+  ['2x2', 'lime',   3, 9, 0]
+];
+function loadStarter() {
+  for (const [type, color, gx, gz, rot] of STARTER_BUILD) {
+    if (!BLOCK_DIMS[type] || !(inventory[`${color}-${type}`] > 0)) continue;
+    let ly = 0;
+    for (const [x, z] of cells(gx, gz, type, rot)) ly = Math.max(ly, highestLayerAt(x, z) + 1);
+    if (!isValid(gx, gz, type, rot, ly)) continue;
+    // Reuse the normal placement path.
+    dragType = type; dragColor = color; dragRot = rot;
+    ghostGx = gx; ghostGz = gz; ghostLy = ly; ghostValid = true;
+    placeBlock();
+  }
+  dragType = dragColor = null; dragRot = 0; ghostValid = false;
+  if (placed.length) setStatus('Starter build loaded: drag more bricks on, or Reset Build to start fresh');
+}
+
 renderSidebar();
 animate();
 refreshInventory();
+loadStarter();
 </script>
 </body>
 </html>
